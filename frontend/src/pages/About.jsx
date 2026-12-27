@@ -4,7 +4,6 @@ import SEO from '../components/SEO.jsx';
 const chairmenFounders = [{ name: 'Shalini Shreshth', role: 'Chairman & Founder', image: null }];
 
 const directors = [
-  { name: 'Dr. Mrigendra Kumar', role: 'Director', image: '/team/kumar-santosh.png' },
   { name: 'Kumar Santosh', role: 'Director - Finance', image: '/team/mrigendra-kumar.png' },
   { name: 'Ranjan Kumar', role: 'Director-HR', image: '/team/ranjan-kumar.png' },
 ];
