@@ -20,9 +20,10 @@ export function configureMedia() {
   const privateKey = process.env.IMAGEKIT_PRIVATE_KEY?.trim();
   if (!privateKey) return;
   if (privateKey.startsWith('public_')) {
-    throw new Error(
-      'IMAGEKIT_PRIVATE_KEY is set to your public key. Use the private key (starts with private_) from ImageKit → Developer → API keys.',
+    console.error(
+      'IMAGEKIT_PRIVATE_KEY is your public key. Use the private key (private_…) from ImageKit → Developer → API keys. Uploads disabled until fixed.',
     );
+    return;
   }
   if (!privateKey.startsWith('private_')) {
     console.warn(
