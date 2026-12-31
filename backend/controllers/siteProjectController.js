@@ -1,5 +1,5 @@
 import SiteProject, { statusVariants } from '../models/SiteProject.js';
-import { uploadBuffer, cloudinaryFolders } from '../config/cloudinary.js';
+import { uploadBuffer, mediaFolders } from '../config/media.js';
 
 const SECTION_THEME_KEYS = new Set([
   'hero',
@@ -419,7 +419,7 @@ export const uploadSiteProjectImageAdmin = async (req, res, next) => {
       err.statusCode = 400;
       return next(err);
     }
-    const result = await uploadBuffer(req.file.buffer, cloudinaryFolders.siteProjects);
+    const result = await uploadBuffer(req.file.buffer, mediaFolders.siteProjects);
     res.json({ url: result.secure_url });
   } catch (e) {
     next(e);

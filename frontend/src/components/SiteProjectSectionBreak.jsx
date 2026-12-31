@@ -1,8 +1,12 @@
+import { mediaSrc } from '../utils/mediaUrl.js';
+
 /**
  * Full-width (edge-to-edge) image strips between portfolio sections.
  */
 export default function SiteProjectSectionBreak({ images }) {
-  const list = (Array.isArray(images) ? images : []).filter((i) => i?.src?.trim());
+  const list = (Array.isArray(images) ? images : [])
+    .map((i) => ({ ...i, src: mediaSrc(i?.src) }))
+    .filter((i) => i.src);
   if (!list.length) return null;
 
   return (
@@ -17,7 +21,7 @@ export default function SiteProjectSectionBreak({ images }) {
             className={`w-full ${i < list.length - 1 ? 'border-b border-neutral-200 dark:border-neutral-800' : ''}`}
           >
             <img
-              src={img.src.trim()}
+              src={img.src}
               alt={typeof img.alt === 'string' ? img.alt : ''}
               width={1920}
               height={820}

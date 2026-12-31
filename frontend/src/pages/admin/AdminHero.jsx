@@ -135,7 +135,7 @@ export default function AdminHero() {
         </div>
       </div>
       <p className="mt-2 max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
-        Images appear in the large carousel at the top of the home page. Upload goes to Cloudinary (same credentials as project
+        Images appear in the large carousel at the top of the home page. Upload goes to ImageKit (same credentials as project
         photos), or paste any image URL. Order matches slide order; disable a slide to hide it without deleting the URL.
       </p>
       <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-500">

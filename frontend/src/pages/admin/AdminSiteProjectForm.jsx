@@ -389,7 +389,7 @@ export default function AdminSiteProjectForm() {
         <section className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
           <h2 className="text-sm font-semibold heading-dlf text-gold">Cover image</h2>
           <p className="text-xs text-neutral-500">
-            Upload from your device — stored on Cloudinary and saved as the project cover (hero + cards).
+            Upload from your device — stored on ImageKit and saved as the project cover (hero + cards).
           </p>
           {form.coverImage ? (
             <img src={form.coverImage} alt="" className="max-h-48 rounded-xl border border-neutral-200 object-cover dark:border-neutral-700" />
@@ -408,7 +408,7 @@ export default function AdminSiteProjectForm() {
                 try {
                   const url = await uploadFile(file);
                   if (url) patch({ coverImage: url });
-                  toast.success('Cover uploaded to Cloudinary');
+                  toast.success('Cover uploaded to ImageKit');
                 } catch (err) {
                   toast.error(err.message);
                 } finally {
@@ -433,7 +433,7 @@ export default function AdminSiteProjectForm() {
             <div>
               <h2 className="text-sm font-semibold heading-dlf text-gold">Gallery</h2>
               <p className="text-xs text-neutral-500">
-                Carousel images after the cover (upload to Cloudinary). Shown together with cover on the hero.
+                Carousel images after the cover (upload to ImageKit). Shown together with cover on the hero.
               </p>
             </div>
             <button
@@ -480,7 +480,7 @@ export default function AdminSiteProjectForm() {
                         gallery[i] = { ...gallery[i], src: url };
                         patch({ gallery });
                       }
-                      toast.success('Uploaded to Cloudinary');
+                      toast.success('Uploaded to ImageKit');
                     } catch (err) {
                       toast.error(err.message);
                     } finally {
@@ -513,7 +513,7 @@ export default function AdminSiteProjectForm() {
                 </label>
                 {img.src ? (
                   <p className="truncate text-[10px] text-neutral-400" title={img.src}>
-                    {img.src.includes('cloudinary') ? 'Cloudinary' : 'Saved URL'} · {img.src.slice(-40)}
+                    {img.src.includes('ik.imagekit.io') ? 'ImageKit' : 'Saved URL'} · {img.src.slice(-40)}
                   </p>
                 ) : null}
               </div>
@@ -746,7 +746,7 @@ export default function AdminSiteProjectForm() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold heading-dlf text-gold">Amenity Gallery</h2>
-              <p className="text-xs text-neutral-500">Upload images — each file is sent to Cloudinary; add optional captions.</p>
+              <p className="text-xs text-neutral-500">Upload images — each file is sent to ImageKit; add optional captions.</p>
             </div>
             <button
               type="button"
@@ -792,7 +792,7 @@ export default function AdminSiteProjectForm() {
                         amenityImages[i] = { ...amenityImages[i], src: url };
                         patch({ amenityImages });
                       }
-                      toast.success('Uploaded to Cloudinary');
+                      toast.success('Uploaded to ImageKit');
                     } catch (err) {
                       toast.error(err.message);
                     } finally {
@@ -825,7 +825,7 @@ export default function AdminSiteProjectForm() {
                 </label>
                 {img.src ? (
                   <p className="truncate text-[10px] text-neutral-400" title={img.src}>
-                    {img.src.includes('cloudinary') ? 'Cloudinary' : 'Saved URL'} · {img.src.slice(-40)}
+                    {img.src.includes('ik.imagekit.io') ? 'ImageKit' : 'Saved URL'} · {img.src.slice(-40)}
                   </p>
                 ) : null}
               </div>

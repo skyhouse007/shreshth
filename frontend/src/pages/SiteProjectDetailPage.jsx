@@ -12,6 +12,7 @@ import { WHATSAPP_DEFAULT } from '../utils/constants.js';
 import { email as emailErr, phone as phoneErr, required } from '../utils/validate.js';
 import { siteProjectBadgeClass, siteProjectGradientClass } from '../utils/siteProjectUi.js';
 import { mergePortfolioProjects } from '../utils/mergePortfolioProjects.js';
+import { mediaSrc } from '../utils/mediaUrl.js';
 
 function formatGroundPlusFloors(n) {
   if (n === null || n === undefined) return null;
@@ -81,15 +82,16 @@ export default function SiteProjectDetailPage({ initialProject }) {
   const gallerySlides = useMemo(() => {
     if (!project) return [];
     const list = [];
-    if (typeof project.coverImage === 'string' && project.coverImage.trim()) {
+    const coverUrl = mediaSrc(project.coverImage);
+    if (coverUrl) {
       list.push({
-        src: project.coverImage.trim(),
+        src: coverUrl,
         alt: project.name || 'Project cover',
       });
     }
     (project.gallery || []).forEach((g) => {
-      if (g?.src?.trim())
-        list.push({ src: g.src.trim(), alt: typeof g.alt === 'string' ? g.alt : '' });
+      const src = mediaSrc(g?.src);
+      if (src) list.push({ src, alt: typeof g.alt === 'string' ? g.alt : '' });
     });
     return list;
   }, [project]);
@@ -502,14 +504,15 @@ export default function SiteProjectDetailPage({ initialProject }) {
             Amenity Gallery
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {project.amenityImages.map((img, i) =>
-              img.src?.trim() ? (
+            {project.amenityImages.map((img, i) => {
+              const src = mediaSrc(img?.src);
+              return src ? (
                 <figure
-                  key={`${img.src}-${i}`}
+                  key={`${src}-${i}`}
                   className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800"
                 >
                   <img
-                    src={img.src.trim()}
+                    src={src}
                     alt={img.alt || ''}
                     className="aspect-[4/3] w-full object-cover"
                   />
@@ -519,8 +522,8 @@ export default function SiteProjectDetailPage({ initialProject }) {
                     </figcaption>
                   ) : null}
                 </figure>
-              ) : null,
-            )}
+              ) : null;
+            })}
           </div>
         </SiteProjectSection>
       ) : null}

@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
-import { configureCloudinary } from './config/cloudinary.js';
+import { configureMedia } from './config/media.js';
 import adminRoutes from './routes/adminRoutes.js';
 import propertyRoutes from './routes/propertyRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
@@ -56,7 +56,7 @@ app.use(errorHandler);
 const start = async () => {
   try {
     await connectDB();
-    configureCloudinary();
+    configureMedia();
     app.listen(PORT, () => {
       console.log(`Server listening on http://localhost:${PORT}`);
     });

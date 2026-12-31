@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import Property from '../models/Property.js';
 import { slugify } from '../utils/slugify.js';
-import { uploadBuffer } from '../config/cloudinary.js';
+import { uploadBuffer } from '../config/media.js';
 
 function parseArrayField(value) {
   if (Array.isArray(value)) return value;

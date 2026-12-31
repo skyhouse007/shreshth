@@ -1,5 +1,5 @@
 import SiteSettings from '../models/SiteSettings.js';
-import { uploadBuffer, cloudinaryFolders } from '../config/cloudinary.js';
+import { uploadBuffer, mediaFolders } from '../config/media.js';
 
 const SINGLETON_KEY = 'global';
 const MAX_ANNOUNCEMENTS = 30;
@@ -27,7 +27,7 @@ export const uploadHeroSlideAdmin = async (req, res, next) => {
       err.statusCode = 400;
       return next(err);
     }
-    const result = await uploadBuffer(req.file.buffer, cloudinaryFolders.hero);
+    const result = await uploadBuffer(req.file.buffer, mediaFolders.hero);
     res.json({ url: result.secure_url });
   } catch (e) {
     next(e);

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { siteProjectBadgeClass, siteProjectGradientClass } from '../utils/siteProjectUi.js';
+import { mediaSrc } from '../utils/mediaUrl.js';
 
 export default function StaticProjectCard({ project, index = 0 }) {
   const title = project.title ?? project.name ?? 'Project';
@@ -8,7 +9,7 @@ export default function StaticProjectCard({ project, index = 0 }) {
     project.statusClass ?? siteProjectBadgeClass(project.statusVariant);
   const gradientClass =
     project.gradientClass ?? siteProjectGradientClass(project.statusVariant);
-  const cover = typeof project.coverImage === 'string' ? project.coverImage.trim() : '';
+  const cover = mediaSrc(project.coverImage);
 
   return (
     <motion.article

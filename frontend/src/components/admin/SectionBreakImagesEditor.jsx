@@ -84,7 +84,7 @@ export default function SectionBreakImagesEditor({
                         next[i] = { ...next[i], src: url };
                         patchList(next);
                       }
-                      toast.success('Uploaded to Cloudinary');
+                      toast.success('Uploaded to ImageKit');
                     } catch (err) {
                       toast.error(err.message);
                     } finally {

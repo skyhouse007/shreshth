@@ -6,21 +6,37 @@ import { mergePortfolioProjects } from '../utils/mergePortfolioProjects.js';
 
 export default function Properties() {
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      setLoading(true);
+      setLoadError(null);
       try {
         const { data } = await api.get('/site-projects');
-        if (!cancelled) setItems(mergePortfolioProjects(data.items || []));
-      } catch {
-        if (!cancelled) setItems(mergePortfolioProjects([]));
+        if (!cancelled) {
+          setItems(mergePortfolioProjects(data.items || []));
+          setLoadError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setItems([]);
+          setLoadError(
+            err?.message ||
+              'Could not load projects. Start the backend (port 5000) and refresh, or check VITE_API_URL.',
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
 
   return (
     <>
@@ -34,11 +50,36 @@ export default function Properties() {
           Explore the portfolio — developments with location context, an amenity gallery, and a short inquiry path.
         </p>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((p, i) => (
-            <StaticProjectCard key={p.slug} project={p} index={i} />
-          ))}
-        </div>
+        {loading ? (
+          <p className="mt-12 text-neutral-500 dark:text-neutral-400">Loading projects…</p>
+        ) : null}
+
+        {!loading && loadError ? (
+          <div className="mt-12 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
+            <p>{loadError}</p>
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold text-gold underline-offset-2 hover:underline"
+              onClick={() => setReloadKey((k) => k + 1)}
+            >
+              Try again
+            </button>
+          </div>
+        ) : null}
+
+        {!loading && !loadError && items.length === 0 ? (
+          <p className="mt-12 text-neutral-500 dark:text-neutral-400">
+            No published projects yet. Add them in Admin → Portfolio.
+          </p>
+        ) : null}
+
+        {!loading && items.length > 0 ? (
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((p, i) => (
+              <StaticProjectCard key={p.slug} project={p} index={i} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </>
   );
