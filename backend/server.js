@@ -25,6 +25,9 @@ app.use(
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
+app.get('/', (req, res) => {
+  res.json({ ok: true, service: 'shreshth-api', health: '/api/health' });
+});
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.get('/api/site/announcements', getPublicAnnouncements);
 app.get('/api/announcements', getPublicAnnouncements);

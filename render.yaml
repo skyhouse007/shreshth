@@ -1,0 +1,22 @@
+# Deploy this repo on Render: New → Blueprint → connect repo, or match these settings manually.
+services:
+  - type: web
+    name: shreshth-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '20'
+      - key: FRONTEND_URL
+        value: https://www.shreshthinfratech.com
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: IMAGEKIT_URL_ENDPOINT
+        sync: false
